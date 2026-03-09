@@ -136,7 +136,9 @@ static void mainboard_set_power_limits(struct soc_power_limits_config *conf)
 		if ((1 << sku) & u42_mask)
 			conf->tdp_pl4 = SET_PSYSPL2(psyspl2);
 	}
-
+	if (sku == FIZZ_SKU_ID_I7_U42) {
+		conf->tdp_pl1_override = 28;
+	}
 	conf->tdp_pl2_override = pl2;
 	/* set psyspl2 to 90% of max adapter power */
 	conf->tdp_psyspl2 = SET_PSYSPL2(psyspl2);
